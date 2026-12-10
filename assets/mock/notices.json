@@ -1,0 +1,124 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM. Please join the updated slot on time.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে। অনুগ্রহ করে নতুন সময়ে উপস্থিত থাকুন।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday. Regular schedule resumes Tuesday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে। মঙ্গলবার থেকে নিয়মিত সময়সূচি চালু হবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early and bring your admit card.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন এবং অ্যাডমিট কার্ড নিয়ে আসুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features. You can update from the store when convenient.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন। সুবিধামতো স্টোর থেকে আপডেট করতে পারবেন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available in the recordings section.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন রেকর্ডিংস সেকশনে পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত",
+      "body_en": "The midterm exam routine is now available. Check the dates carefully and plan your revision.",
+      "body_bn": "মিডটার্ম পরীক্ষার রুটিন এখন পাওয়া যাচ্ছে। তারিখগুলো ভালো করে দেখে পড়ার পরিকল্পনা করুন।",
+      "published_at": "08:15:00",
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যোগ হয়েছে",
+      "body_en": "An extra Physics live class has been scheduled for Friday at 7 PM. Attendance is optional.",
+      "body_bn": "শুক্রবার রাত ৭টায় অতিরিক্ত পদার্থবিজ্ঞান লাইভ ক্লাস নির্ধারিত হয়েছে। উপস্থিতি ঐচ্ছিক।",
+      "published_at": "10:20:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Library hours extended",
+      "title_bn": "লাইব্রেরির সময় বাড়ানো হয়েছে",
+      "body_en": "The school library will stay open until 8 PM this week to support exam preparation.",
+      "body_bn": "পরীক্ষার প্রস্তুতির জন্য এই সপ্তাহে স্কুল লাইব্রেরি রাত ৮টা পর্যন্ত খোলা থাকবে।",
+      "published_at": "12:05:00",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Syllabus update for Math",
+      "title_bn": "গণিত সিলেবাসের আপডেট",
+      "body_en": "Chapter 7 has been removed from the upcoming exam syllabus. Focus on chapters 1–6 and 8.",
+      "body_bn": "আসন্ন পরীক্ষার সিলেবাস থেকে অধ্যায় ৭ বাদ দেওয়া হয়েছে। ১–৬ ও ৮ অধ্যায়ে মনোযোগ দিন।",
+      "published_at": "13:40:00",
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "classes",
+      "title_en": "Lab session moved indoors",
+      "title_bn": "ল্যাব সেশন ভিতরে স্থানান্তর",
+      "body_en": "Due to rain, today's Chemistry lab will be held in Room 204 instead of the outdoor lab.",
+      "body_bn": "বৃষ্টির কারণে আজকের রসায়ন ল্যাব বাইরের ল্যাবের পরিবর্তে রুম ২০৪-এ অনুষ্ঠিত হবে।",
+      "published_at": "14:55:00",
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Parent meeting next week",
+      "title_bn": "আগামী সপ্তাহে অভিভাবক সভা",
+      "body_en": "A short parent-teacher meeting is scheduled for next Wednesday at 5 PM in the main hall.",
+      "body_bn": "আগামী বুধবার বিকাল ৫টায় প্রধান হলে সংক্ষিপ্ত অভিভাবক-শিক্ষক সভা নির্ধারিত আছে।",
+      "published_at": "15:10:00",
+      "is_read": false
+    },
+    {
+      "id": "n_012",
+      "category": "exams",
+      "title_en": "Result review window",
+      "title_bn": "ফলাফল পর্যালোচনার সময়সীমা",
+      "body_en": "Students can request a marks review within 48 hours of result publication through the office desk.",
+      "body_bn": "ফলাফল প্রকাশের ৪৮ ঘণ্টার মধ্যে অফিস ডেস্কের মাধ্যমে নম্বর পর্যালোচনার আবেদন করা যাবে।",
+      "published_at": "18:25:00",
+      "is_read": true
+    }
+  ]
+}
