@@ -2,8 +2,14 @@
 
 Prompts used while building Notice 101, listed one by one.
 
-1. Read the assessment brief PDF and rules file, then create a full implementation plan that covers every must-have requirement with clean Flutter architecture suitable for a job application (≈3 years experience), natural code (not obviously AI-generated), matching the wireframe screenshots.
+1. Set up `features/notices` with data / domain / presentation. Domain gets the Notice model and repository interface. Data gets Freezed DTOs, a Dio mock interceptor, and the repository implementation. Presentation gets the Riverpod notifier and screen. Keep the screen off the data layer. One route with go_router is enough.
 
-2. Implement the Notice 101 plan end-to-end: feature folders (`data` / `domain` / `presentation`), Riverpod annotation codegen, Freezed, Dio mock API with 5s delay, easy_localization EN/BN, light/dark theme, expand-in-place notices, optimistic mark-as-read with rollback snackbar, All/Unread/category filters, loading/empty/error states, SharedPreferences read persistence, debug fail-once switches, README + AI log, and at least 3 meaningful git commits.
+2. Wire a Dio mock (local JSON only, no real server) with a 5 second delay so the skeleton is visible. Endpoints: GET /notices, GET /notices?filter=unread, POST /notices/{id}/read, POST /notices/read-all. Keep read flags in memory inside the mock and also save them in SharedPreferences. Seed from assets/mock/notices.json — 12 notices, English + Bangla fields.
 
-3. Resolve package conflicts between `riverpod_generator` / `freezed` on Dart 3.13 and fix Freezed-generated `final` constructor parameter compile errors so `flutter analyze` is clean and tests pass.
+3. Notices is a single screen, no detail page. Unread should look obvious without relying on colour alone (bold + New). Read items fade a bit. Tap expands the card in place and marks it read optimistically; unread count drops straight away. Same idea for Mark all read. If save fails, roll back and show a snackbar with Retry — no raw error text. Block double taps while a save is in flight.
+
+4. Cover the list states properly: skeleton on load (full 5s), empty, error + Retry, pull to refresh with skeleton, and “You're all caught up” on the Unread filter when there’s nothing left. All / Unread chips with badge, plus Exams / Classes like the wireframe. Theme colours from the brief, light and dark, spacing from the theme. All copy through easy_localization (EN/BN), nothing hard-coded in the UI.
+
+5. Add a small debug menu: fail next load once, fail next save once, force empty list. No random failures. When reloading (debug load / empty / Retry), show the skeleton immediately instead of sitting on the old screen during the delay. Turn off Riverpod’s automatic retry on the notices controller so the error state stays until Retry is tapped.
+
+6. Fix whatever codegen / Freezed / Riverpod generator issues show up on Dart 3.13 so flutter analyze is clean and the project is formatted.
