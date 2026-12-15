@@ -1,7 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../domain/entities/notice.dart';
-
 part 'notice_dto.freezed.dart';
 part 'notice_dto.g.dart';
 

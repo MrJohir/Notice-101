@@ -1,6 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
 part 'read_flags_storage.g.dart';
 
 const _readIdsKey = 'notice_read_ids';

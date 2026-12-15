@@ -5,7 +5,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../debug/debug_flags.dart';
 import '../storage/read_flags_storage.dart';
 import '../../features/notices/data/datasources/mock_notices_interceptor.dart';
-
 part 'dio_provider.g.dart';
 
 @Riverpod(keepAlive: true)

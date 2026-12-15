@@ -3,7 +3,6 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../domain/entities/notice.dart';
 import '../../domain/repositories/notices_repository.dart';
 import '../datasources/notices_remote_ds.dart';
-
 part 'notices_repository_impl.g.dart';
 
 class NoticesRepositoryImpl implements NoticesRepository {

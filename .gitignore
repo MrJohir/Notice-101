@@ -46,3 +46,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Assessment brief / private agent notes — do not publish
+AGENTS.md/
+AGENTS.md
+
+# Local IDE / tooling noise
+.vscode/
+devtools_options.yaml
