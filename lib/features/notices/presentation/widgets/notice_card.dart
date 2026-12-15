@@ -88,11 +88,26 @@ class NoticeCard extends StatelessWidget {
                       ),
                     ),
                     if (!notice.isRead)
-                      Text(
-                        'badge_new'.tr(),
-                        style: const TextStyle(
-                          color: AppColors.primary,
-                          fontWeight: FontWeight.w700,
+                      Semantics(
+                        label: 'badge_new'.tr(),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.circle,
+                              size: 8,
+                              color: AppColors.primary,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              'badge_new'.tr(),
+                              style: const TextStyle(
+                                color: AppColors.primary,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.2,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                   ],

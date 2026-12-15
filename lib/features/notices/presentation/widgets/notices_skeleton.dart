@@ -4,7 +4,12 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 
 class NoticesSkeleton extends StatefulWidget {
-  const NoticesSkeleton({super.key});
+  const NoticesSkeleton({
+    super.key,
+    this.physics = const NeverScrollableScrollPhysics(),
+  });
+
+  final ScrollPhysics physics;
 
   @override
   State<NoticesSkeleton> createState() => _NoticesSkeletonState();
@@ -19,7 +24,7 @@ class _NoticesSkeletonState extends State<NoticesSkeleton>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1100),
+      duration: const Duration(milliseconds: 1000),
     )..repeat(reverse: true);
   }
 
@@ -44,14 +49,14 @@ class _NoticesSkeletonState extends State<NoticesSkeleton>
         )!;
 
         return ListView.separated(
-          physics: const NeverScrollableScrollPhysics(),
+          physics: widget.physics,
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.lg,
             AppSpacing.sm,
             AppSpacing.lg,
             AppSpacing.xl,
           ),
-          itemCount: 5,
+          itemCount: 10,
           separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
           itemBuilder: (_, _) {
             return Row(

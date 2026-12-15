@@ -1,5 +1,4 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-
 part 'debug_flags.g.dart';
 
 class DebugFlagsStore {
@@ -12,6 +11,8 @@ class DebugFlagsStore {
   void armFailNextSave() => failNextSave = true;
 
   void toggleForceEmpty() => forceEmpty = !forceEmpty;
+
+  void setForceEmpty(bool value) => forceEmpty = value;
 
   bool consumeFailNextLoad() {
     if (!failNextLoad) return false;

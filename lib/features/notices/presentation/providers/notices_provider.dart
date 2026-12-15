@@ -8,6 +8,24 @@ part 'notices_provider.g.dart';
 
 enum NoticeFilter { all, unread, exams, classes }
 
+class SaveFailureEvent {
+  const SaveFailureEvent({this.noticeId, this.markAll = false});
+
+  final String? noticeId;
+  final bool markAll;
+}
+
+/// Emits when an optimistic save rolls back so the UI can show a snackbar.
+@Riverpod(keepAlive: true)
+class SaveFailureController extends _$SaveFailureController {
+  @override
+  SaveFailureEvent? build() => null;
+
+  void report(SaveFailureEvent event) => state = event;
+
+  void clear() => state = null;
+}
+
 class NoticesViewState {
   const NoticesViewState({
     required this.notices,
@@ -54,7 +72,11 @@ class NoticesViewState {
   }
 }
 
-@riverpod
+/// Disable Riverpod 3's automatic retry so a fail-once load error stays visible
+/// until the user taps Retry (required for the assessment error state).
+Duration? _noRetry(int retryCount, Object error) => null;
+
+@Riverpod(retry: _noRetry)
 class NoticesController extends _$NoticesController {
   NoticesRepository get _repository => ref.read(noticesRepositoryProvider);
 
@@ -66,20 +88,39 @@ class NoticesController extends _$NoticesController {
     return NoticesViewState(notices: page.notices, filter: NoticeFilter.all);
   }
 
-  Future<void> refresh() async {
-    final current = _current;
-    if (current != null) {
-      state = AsyncData(current.copyWith(isRefreshing: true));
-    }
-
+  /// Hard reload: show skeleton immediately, then fetch (debug actions / Retry).
+  Future<void> reload({NoticeFilter? keepFilter}) async {
+    final filter = keepFilter ?? _current?.filter ?? NoticeFilter.all;
+    state = const AsyncLoading();
     state = await AsyncValue.guard(() async {
       final page = await _repository.fetchNotices();
-      return NoticesViewState(
-        notices: page.notices,
-        filter: current?.filter ?? NoticeFilter.all,
-        expandedId: current?.expandedId,
-      );
+      return NoticesViewState(notices: page.notices, filter: filter);
     });
+  }
+
+  /// Pull-to-refresh: keep chrome, swap list for skeleton while fetching.
+  Future<void> refresh() async {
+    final current = _current;
+    final filter = current?.filter ?? NoticeFilter.all;
+
+    if (current != null) {
+      state = AsyncData(current.copyWith(isRefreshing: true));
+    } else {
+      state = const AsyncLoading();
+    }
+
+    try {
+      final page = await _repository.fetchNotices();
+      state = AsyncData(
+        NoticesViewState(
+          notices: page.notices,
+          filter: filter,
+          expandedId: current?.expandedId,
+        ),
+      );
+    } catch (error, stackTrace) {
+      state = AsyncError(error, stackTrace);
+    }
   }
 
   void setFilter(NoticeFilter filter) {
@@ -159,6 +200,9 @@ class NoticesController extends _$NoticesController {
           pendingIds: Set<String>.from(latest.pendingIds)..remove(id),
         ),
       );
+      ref
+          .read(saveFailureControllerProvider.notifier)
+          .report(SaveFailureEvent(noticeId: id));
       return false;
     }
   }
@@ -198,6 +242,9 @@ class NoticesController extends _$NoticesController {
           pendingIds: Set<String>.from(latest.pendingIds)..remove('__all__'),
         ),
       );
+      ref
+          .read(saveFailureControllerProvider.notifier)
+          .report(const SaveFailureEvent(markAll: true));
       return false;
     }
   }

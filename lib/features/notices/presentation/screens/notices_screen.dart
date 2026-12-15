@@ -15,6 +15,12 @@ import '../widgets/notices_status_views.dart';
 class NoticesScreen extends ConsumerWidget {
   const NoticesScreen({super.key});
 
+  void _showSnack(BuildContext context, String messageKey) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(SnackBar(content: Text(messageKey.tr())));
+  }
+
   Future<void> _showSaveFailedSnackBar(
     BuildContext context,
     WidgetRef ref, {
@@ -28,19 +34,12 @@ class NoticesScreen extends ConsumerWidget {
         content: Text('save_failed'.tr()),
         action: SnackBarAction(
           label: 'retry'.tr().toUpperCase(),
-          onPressed: () async {
+          onPressed: () {
             final controller = ref.read(noticesControllerProvider.notifier);
-            final ok = markAll
-                ? await controller.markAllRead()
-                : await controller.retryMarkAsRead(noticeId!);
-            if (!context.mounted) return;
-            if (!ok) {
-              await _showSaveFailedSnackBar(
-                context,
-                ref,
-                noticeId: noticeId,
-                markAll: markAll,
-              );
+            if (markAll) {
+              controller.markAllRead();
+            } else if (noticeId != null) {
+              controller.retryMarkAsRead(noticeId);
             }
           },
         ),
@@ -51,6 +50,20 @@ class NoticesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final asyncNotices = ref.watch(noticesControllerProvider);
+
+    ref.listen<SaveFailureEvent?>(saveFailureControllerProvider, (
+      previous,
+      next,
+    ) {
+      if (next == null) return;
+      ref.read(saveFailureControllerProvider.notifier).clear();
+      _showSaveFailedSnackBar(
+        context,
+        ref,
+        noticeId: next.noticeId,
+        markAll: next.markAll,
+      );
+    });
 
     return Scaffold(
       body: SafeArea(
@@ -73,25 +86,19 @@ class NoticesScreen extends ConsumerWidget {
                     ),
                   ),
                   asyncNotices.maybeWhen(
+                    skipLoadingOnReload: false,
+                    skipLoadingOnRefresh: false,
                     data: (data) {
-                      if (data.unreadCount == 0) {
+                      if (data.isRefreshing || data.unreadCount == 0) {
                         return const SizedBox.shrink();
                       }
                       return TextButton(
                         onPressed: data.pendingIds.contains('__all__')
                             ? null
-                            : () async {
-                                final ok = await ref
+                            : () {
+                                ref
                                     .read(noticesControllerProvider.notifier)
                                     .markAllRead();
-                                if (!context.mounted) return;
-                                if (!ok) {
-                                  await _showSaveFailedSnackBar(
-                                    context,
-                                    ref,
-                                    markAll: true,
-                                  );
-                                }
                               },
                         child: Text(
                           'mark_all_read'.tr(),
@@ -159,10 +166,13 @@ class NoticesScreen extends ConsumerWidget {
     WidgetRef ref,
     AsyncValue<NoticesViewState> asyncNotices,
   ) {
+    // Always surface skeleton while a fetch is in flight (Retry / debug reload).
     return asyncNotices.when(
+      skipLoadingOnReload: false,
+      skipLoadingOnRefresh: false,
       loading: () => const NoticesSkeleton(),
       error: (_, _) => NoticesErrorView(
-        onRetry: () => ref.invalidate(noticesControllerProvider),
+        onRetry: () => ref.read(noticesControllerProvider.notifier).reload(),
       ),
       data: (data) {
         return Column(
@@ -180,7 +190,11 @@ class NoticesScreen extends ConsumerWidget {
                 color: AppColors.primary,
                 onRefresh: () =>
                     ref.read(noticesControllerProvider.notifier).refresh(),
-                child: _buildList(context, ref, data),
+                child: data.isRefreshing
+                    ? const NoticesSkeleton(
+                        physics: AlwaysScrollableScrollPhysics(),
+                      )
+                    : _buildList(context, ref, data),
               ),
             ),
           ],
@@ -239,14 +253,8 @@ class NoticesScreen extends ConsumerWidget {
         return NoticeCard(
           notice: notice,
           expanded: data.expandedId == notice.id,
-          onTap: () async {
-            final ok = await ref
-                .read(noticesControllerProvider.notifier)
-                .onNoticeTap(notice.id);
-            if (!context.mounted) return;
-            if (!ok) {
-              await _showSaveFailedSnackBar(context, ref, noticeId: notice.id);
-            }
+          onTap: () {
+            ref.read(noticesControllerProvider.notifier).onNoticeTap(notice.id);
           },
         );
       },
@@ -260,6 +268,7 @@ class NoticesScreen extends ConsumerWidget {
   ) async {
     final debug = ref.read(debugFlagsStoreProvider);
     final theme = ref.read(themeModeControllerProvider.notifier);
+    final controller = ref.read(noticesControllerProvider.notifier);
 
     switch (action) {
       case _MenuAction.languageEn:
@@ -273,13 +282,21 @@ class NoticesScreen extends ConsumerWidget {
       case _MenuAction.themeDark:
         theme.setMode(ThemeMode.dark);
       case _MenuAction.failLoad:
+        debug.setForceEmpty(false);
         debug.armFailNextLoad();
-        ref.invalidate(noticesControllerProvider);
+        _showSnack(context, 'debug_fail_load_armed');
+        await controller.reload();
       case _MenuAction.failSave:
         debug.armFailNextSave();
+        _showSnack(context, 'debug_fail_save_armed');
       case _MenuAction.forceEmpty:
-        debug.toggleForceEmpty();
-        ref.invalidate(noticesControllerProvider);
+        final enable = !debug.forceEmpty;
+        debug.setForceEmpty(enable);
+        _showSnack(
+          context,
+          enable ? 'debug_force_empty_armed' : 'debug_force_empty_cleared',
+        );
+        await controller.reload();
     }
   }
 }

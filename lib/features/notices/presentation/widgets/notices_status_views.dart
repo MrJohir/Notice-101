@@ -86,7 +86,7 @@ class NoticesErrorView extends StatelessWidget {
               child: const Icon(
                 Icons.warning_amber_rounded,
                 size: 40,
-                color: AppColors.ink,
+                color: AppColors.danger,
               ),
             ),
             const SizedBox(height: AppSpacing.lg),

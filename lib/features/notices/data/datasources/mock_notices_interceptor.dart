@@ -6,7 +6,11 @@ import 'package:flutter/services.dart';
 import '../../../../core/debug/debug_flags.dart';
 import '../../../../core/storage/read_flags_storage.dart';
 
-const mockApiDelay = Duration(seconds: 5);
+/// Brief requires ~5s so the skeleton loading state can be verified.
+/// Override for demos/tests: `--dart-define=MOCK_API_DELAY_MS=500`
+const mockApiDelay = Duration(
+  milliseconds: int.fromEnvironment('MOCK_API_DELAY_MS', defaultValue: 5000),
+);
 
 class MockNoticesInterceptor extends Interceptor {
   MockNoticesInterceptor({
